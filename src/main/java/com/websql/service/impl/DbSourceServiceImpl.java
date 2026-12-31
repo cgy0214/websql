@@ -22,7 +22,6 @@ import com.websql.model.*;
 import com.websql.service.DbSourceService;
 import com.websql.service.DetectionService;
 import com.websql.service.TeamSourceService;
-import com.websql.service.TimingService;
 import com.websql.util.*;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
@@ -84,9 +83,6 @@ public class DbSourceServiceImpl implements DbSourceService {
 
     @Resource
     private SysExportLogRepository sysExportLogRepository;
-
-    @Resource
-    private TimingService timingService;
 
     @Resource
     private SysDriverConfigRepository sysDriverConfigRepository;
@@ -185,12 +181,6 @@ public class DbSourceServiceImpl implements DbSourceService {
             log.info("成功删除与数据源[{}]关联的检测任务及历史记录", dataSourceModel.getDbName());
         } catch (Exception e) {
             log.error("删除与数据源[{}]关联的检测任务失败: {}", dataSourceModel.getDbName(), e.getMessage(), e);
-        }
-        try {
-            timingService.deleteByDataBaseName(dataSourceModel.getDbName());
-            log.info("成功删除与数据源[{}]关联的ETL任务及历史记录", dataSourceModel.getDbName());
-        } catch (Exception e) {
-            log.error("删除与数据源[{}]关联的ETL任务及历史记录: {}", dataSourceModel.getDbName(), e.getMessage(), e);
         }
     }
 

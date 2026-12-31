@@ -10,7 +10,9 @@ import com.websql.model.AjaxResult;
 import com.websql.model.DataSourceModel;
 import com.websql.model.Result;
 import com.websql.model.SysDriverConfig;
-import com.websql.service.*;
+import com.websql.service.DbSourceService;
+import com.websql.service.DetectionService;
+import com.websql.service.DriverCustomService;
 import com.websql.util.PasswordUtil;
 import com.websql.util.StpUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -42,9 +44,6 @@ public class DataSourceManagerController {
 
     @Resource
     private DetectionService detectionService;
-
-    @Resource
-    private TimingService timingService;
 
     @Resource
     private DriverCustomService driverCustomService;
@@ -171,14 +170,14 @@ public class DataSourceManagerController {
      */
     @RequestMapping("/deleteDataSource/{id}")
     @ResponseBody
-    public AjaxResult deleteDataSource(@PathVariable Long id, @RequestParam(required = false, defaultValue = "0") Integer etlCount) {
+    public AjaxResult deleteDataSource(@PathVariable Long id) {
         try {
             DataSourceModel dataSourceModel = dbSourceService.selectDbById(id);
             dbSourceService.deleteDataBaseSource(id);
             String operator = StpUtils.getCurrentUserName();
             String dbName = dataSourceModel.getDbName();
-            log.info("数据源删除操作: 时间={}, 操作人={}, 数据源名称={}, 关联ETL任务数={}",
-                    DateUtil.now(), operator, dbName, etlCount);
+            log.info("数据源删除操作: 时间={}, 操作人={}, 数据源名称={}",
+                    DateUtil.now(), operator, dbName);
             return AjaxResult.success("删除成功!");
         } catch (Exception e) {
             log.error("删除失败:{}", e.getMessage(), e);
@@ -257,17 +256,6 @@ public class DataSourceManagerController {
             return AjaxResult.success(detectionService.countByDataBaseName(dataSourceCode));
         } catch (Exception e) {
             log.error("统计检测任务失败,{}", e.getMessage(), e);
-            return AjaxResult.error(e.getMessage());
-        }
-    }
-
-    @RequestMapping("/countEtlTaskByDataSourceCode")
-    @ResponseBody
-    public AjaxResult countEtlTaskByDataSourceCode(String dataSourceCode) {
-        try {
-            return AjaxResult.success(timingService.countByDataSourceName(dataSourceCode));
-        } catch (Exception e) {
-            log.error("统计ETL任务失败,{}", e.getMessage(), e);
             return AjaxResult.error(e.getMessage());
         }
     }

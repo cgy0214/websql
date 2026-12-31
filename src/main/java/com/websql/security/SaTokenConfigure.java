@@ -96,10 +96,6 @@ public class SaTokenConfigure implements WebMvcConfigurer {
             SaRouter.match("/sqlManager/**")
                     .check(r -> StpUtil.checkRoleOr("sql-admin", "super-admin"));
 
-            // 定时任务管理权限 - timing-admin 或 super-admin 可访问
-            SaRouter.match("/timingManager/**")
-                    .check(r -> StpUtil.checkRoleOr("timing-admin", "super-admin"));
-
             // SSH管理权限 - 仅 super-admin 可访问
             SaRouter.match("/sshManager/**")
                     .check(r -> StpUtil.checkRoleOr("super-admin"));
@@ -147,14 +143,6 @@ public class SaTokenConfigure implements WebMvcConfigurer {
                 "/sqlManager/createAsyncExport",
                 "/sqlManager/queryExportData",
                 "/sqlManager/downloadExcelFile",
-
-                // 定时任务相关
-                "/timingManager/listPage",
-                "/timingManager/addPage",
-                "/timingManager/addTimingData",
-                "/timingManager/historyPage",
-                "/timingManager/jobLogList",
-                "/timingManager/timingList",
 
                 // 日志相关
                 "/logManager/logPage",

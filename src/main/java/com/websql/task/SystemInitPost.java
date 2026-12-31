@@ -6,8 +6,14 @@ import cn.hutool.cron.CronUtil;
 import com.websql.config.DataSourceFactory;
 import com.websql.dao.BigDataTaskRepository;
 import com.websql.dao.DetectionRepository;
-import com.websql.model.*;
-import com.websql.service.*;
+import com.websql.model.BigDataTaskModel;
+import com.websql.model.DataSourceModel;
+import com.websql.model.SysDetectionModel;
+import com.websql.model.SysSetup;
+import com.websql.service.DbSourceService;
+import com.websql.service.DriverCustomService;
+import com.websql.service.LoginService;
+import com.websql.service.SseEmitterService;
 import com.websql.util.CacheUtils;
 import com.websql.util.PasswordUtil;
 import com.websql.util.SpringContextHolder;
@@ -31,9 +37,6 @@ public class SystemInitPost {
 
     @Autowired
     private ExamineVersionFactory examineVersionFactory;
-
-    @Autowired
-    private TimingService timingService;
 
     @Autowired
     private ExcelClearFactory excelClearFactory;
@@ -61,7 +64,6 @@ public class SystemInitPost {
         initSystemConfig();
         initVersionCheck();
         initExcelClear();
-        //initTimingTask();
         initDetectionTask();
         initSseHeartBeat();
         initBigDataTask();
@@ -82,20 +84,6 @@ public class SystemInitPost {
         if (sysSetup.getInitDataSource() == 1) {
             initDataSource();
         }
-    }
-
-    /**
-     * 初始化作业任务，需要依赖数据源加载完成后执行。
-     */
-    @Deprecated
-    private void initTimingTask() {
-        List<TimingVo> initList = timingService.queryTimingJobList(null);
-        log.info("Successful initialization  {}  timerTask.", initList.size());
-        ThreadUtil.execAsync(() -> {
-            for (TimingVo timingVo : initList) {
-                ScheduleUtils.addTimingTask(timingVo.getExecuteTime(), timingVo.getId(), timingVo.getTimingName());
-            }
-        });
     }
 
     /**

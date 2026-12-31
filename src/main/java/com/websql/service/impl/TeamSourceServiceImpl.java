@@ -40,9 +40,6 @@ public class TeamSourceServiceImpl implements TeamSourceService {
     private DbSqlTextRepository dbSqlTextRepository;
 
     @Resource
-    private TimingRepository timingRepository;
-
-    @Resource
     private BigDataTaskRepository bigDataTaskRepository;
 
     /**
@@ -208,18 +205,6 @@ public class TeamSourceServiceImpl implements TeamSourceService {
             item.put("resourceName", sqlText.getTitle());
             item.put("resourceType", "SQL文本");
             item.put("datetime", sqlText.getSqlCreateDate());
-            resultList.add(item);
-        }
-        //作业任务
-        List<TimingVo> timingVoList = timingRepository.queryListByTeamId(id);
-        for (TimingVo timingVo : timingVoList) {
-            Map<String, Object> item = new HashMap<>();
-            item.put("teamId", id);
-            item.put("teamName", teamSourceModel.getTeamName());
-            item.put("resourceId", timingVo.getId());
-            item.put("resourceName", timingVo.getTitle());
-            item.put("resourceType", "作业任务");
-            item.put("datetime", timingVo.getSqlCreateDate());
             resultList.add(item);
         }
         //枢易方舟数据开发任务
