@@ -1,7 +1,3 @@
-<p align="center">
-  <strong>简体中文</strong> | <a href="README.md">English</a>
-</p>
-
 <h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">websql v4.0.7</h1>
 <h4 align="center">网页SQL管理工具，SQL执行、Text2Sql、ETL同步、动态数据源、SQL管理等功能 ——— 简约而不简单</h4>
 
@@ -20,6 +16,8 @@
 
 
 ## 🎯 前言
+
+<strong>简体中文</strong> | <a href="README.md">English</a>
 
 - [快速开始](https://gitee.com/boy_0214/websql/wikis/Home)
 
