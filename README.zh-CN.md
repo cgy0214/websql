@@ -17,7 +17,7 @@
 
 ## 🎯 前言
 
-<strong>简体中文</strong> | <a href="README.md">English</a>
+- <a href="README.md">English</a>
 
 - [快速开始](https://gitee.com/boy_0214/websql/wikis/Home)
 
